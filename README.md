@@ -121,3 +121,13 @@ B.E.Tech Artificial Intelligence
 International Islamic University Islamabad
 
 ## Application Screenshots
+## Application Screenshots
+
+### 1. Application Interface
+![Application Interface](https://github.com/user-attachments/assets/9c34ea1a-f953-4e42-826e-c024b5542aa5)
+
+### 2. Prediction Results
+![Prediction Results](https://github.com/user-attachments/assets/a107c841-cf50-4c6c-bbfd-07148a9bb923)
+
+### 3. Model Output
+![Model Output](https://github.com/user-attachments/assets/b9e9ffa8-49f3-45ab-9349-a1a2dec9918c)
