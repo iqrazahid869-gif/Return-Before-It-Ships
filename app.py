@@ -9,72 +9,485 @@ from datetime import datetime
 # PAGE CONFIGURATION
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="ReturnIQ | Return Before It Ships",
+    page_title="Return Before It Ships | ML Project",
     page_icon="📦",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ---------------------------------------------------------
-# DARK PREMIUM THEME
+# ---------------------------------------------------------
+# ROYAL BLUE, NAVY, TURQUOISE & ORANGE THEME
 # ---------------------------------------------------------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+:root {
+    --navy: #14213D;
+    --navy-deep: #0B1730;
+    --blue: #315CFF;
+    --teal: #00AFA3;
+    --teal-light: #DDF8F5;
+    --orange: #FF9F43;
+    --ink: #17243B;
+    --muted: #52627A;
+    --line: #DCE4F0;
+    --surface: #FFFFFF;
+    --canvas: #F5F7FC;
+}
+html, body, [class*="css"] {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
 .stApp {
-    background: radial-gradient(circle at 15% 0%, #172554 0%, #0b1120 38%, #080d18 100%);
-    color: #e5e7eb;
+    background: var(--canvas);
+    color: var(--ink);
+}
+[data-testid="stHeader"] {
+    background: rgba(243,247,249,0.92);
 }
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111b32 0%, #0b1222 100%);
-    border-right: 1px solid #263653;
+    background: linear-gradient(180deg, #14213D 0%, #0B1730 100%) !important;
+    border-right: 2px solid #315CFF;
 }
-[data-testid="stSidebar"] * { color: #e5e7eb; }
+/* High-contrast sidebar: Streamlit captions and radio labels need explicit overrides. */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] small,
+[data-testid="stSidebar"] div,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #F4F7FF !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #C4D1E8 !important;
+    opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label p,
+[data-testid="stSidebar"] [data-testid="stRadio"] label span {
+    color: #F4F7FF !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    color: #63E6D8 !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] input:checked + div {
+    background-color: #315CFF !important;
+}
+[data-testid="stSidebar"] hr {
+    border-color: #52658B !important;
+}
 .hero {
-    padding: 30px 32px; border: 1px solid #33476d; border-radius: 22px;
-    background: linear-gradient(120deg, rgba(37,99,235,.27), rgba(124,58,237,.24), rgba(15,23,42,.88));
+    padding: 30px 32px;
+    border: 1px solid #C9E3E4;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #FFFFFF 0%, #EAF0FF 58%, #DDF8F5 100%);
     margin-bottom: 24px;
+    box-shadow: 0 5px 18px rgba(18,48,74,0.06);
 }
-.hero h1 { color: #fff; font-size: 2.45rem; margin: 5px 0 0 0; font-weight: 800; }
-.hero p { color: #b8c7e6; margin: 9px 0 0 0; font-size: 1.02rem; }
-.kicker { color:#93c5fd; font-weight:800; letter-spacing:1.7px; font-size:11px; }
+.hero h1 {
+    color: #12304A;
+    font-size: 2.25rem;
+    margin: 5px 0 0 0;
+    font-weight: 800;
+}
+.hero p {
+    color: #526B7B;
+    margin: 9px 0 0 0;
+    font-size: 1.02rem;
+}
+.kicker {
+    color: #315CFF;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+}
 .section-card {
-    background: linear-gradient(145deg, #15223a, #101a2d);
-    border: 1px solid #2b3d5d; border-radius: 18px;
-    padding: 20px 22px; margin-bottom: 16px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-radius: 15px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(18,48,74,0.045);
 }
-.section-card h3 { color:#f8fafc; margin-top:0; }
-.small-muted { color:#9fb0cc; font-size:.9rem; }
+.section-card h3 { color: #12304A; margin-top: 0; }
+.small-muted { color: #647887; font-size: .9rem; }
 .kpi {
-    background: linear-gradient(145deg, #172943, #111c31);
-    border: 1px solid #304563; border-radius: 16px;
-    padding: 18px; min-height: 112px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-top: 4px solid #00AFA3;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 112px;
+    box-shadow: 0 3px 12px rgba(18,48,74,0.045);
 }
-.kpi-label { color:#9fb0cc; font-size:.86rem; }
-.kpi-value { color:#fff; font-size:1.8rem; font-weight:800; margin-top:7px; }
-.kpi-note { color:#91a6c8; font-size:.75rem; margin-top:3px; }
+.kpi-label { color: #647887; font-size: .86rem; }
+.kpi-value { color: #12304A; font-size: 1.8rem; font-weight: 800; margin-top: 7px; }
+.kpi-note { color: #718594; font-size: .75rem; margin-top: 3px; }
 div[data-testid="stForm"] {
-    background: rgba(17,28,48,.78); border:1px solid #2b3d5d;
-    padding:22px; border-radius:18px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(18,48,74,0.045);
 }
 .stButton > button, div[data-testid="stFormSubmitButton"] > button {
-    background:linear-gradient(90deg,#2563eb,#7c3aed); color:white; border:0;
-    border-radius:11px; font-weight:700; min-height:46px;
+    background: #315CFF;
+    color: #FFFFFF;
+    border: 1px solid #315CFF;
+    border-radius: 10px;
+    font-weight: 700;
+    min-height: 44px;
 }
 .stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {
-    border:1px solid #93c5fd; color:white;
+    background: #2448D8;
+    border-color: #2448D8;
+    color: #FFFFFF;
 }
 div[data-testid="stMetric"] {
-    background:#14233b; border:1px solid #304563;
-    padding:15px; border-radius:14px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    padding: 15px;
+    border-radius: 13px;
 }
-div[data-testid="stMetricLabel"] { color:#a9bad5; }
-div[data-testid="stMetricValue"] { color:white; }
-.stProgress > div > div > div > div { background:linear-gradient(90deg,#2563eb,#a78bfa); }
-hr { border-color:#2b3d5d; }
-label, .stMarkdown, p { color:#dbe5f5; }
-[data-testid="stDataFrame"] { border:1px solid #304563; border-radius:12px; }
+div[data-testid="stMetricLabel"] { color: #647887; }
+div[data-testid="stMetricValue"] { color: #12304A; }
+.stProgress > div > div > div > div { background: #00AFA3; }
+hr { border-color: #DCE6EC; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 { color: #12304A; }
+.stApp p, .stApp label, .stApp .stMarkdown { color: #344F61; }
+[data-testid="stDataFrame"] { border: 1px solid #DCE6EC; border-radius: 12px; }
+div[data-testid="stAlert"] { border-radius: 12px; }
+.student-card {
+    padding: 13px;
+    border: 1px solid rgba(99,230,216,0.48);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.10);
+    color: #F4F7FF !important;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.student-card strong { color: #63E6D8 !important; }
+.student-card { line-height: 1.85; }
+.kicker { color: #315CFF; }
+.stButton > button:focus { outline: 3px solid #FF9F43; outline-offset: 2px; }
+
+.student-info-panel {
+    margin: -7px 0 27px 0;
+    padding: 19px 22px 20px;
+    border: 1px solid #C9D8F2;
+    border-left: 5px solid #315CFF;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #FFFFFF 0%, #EEF3FF 55%, #E5FAF7 100%);
+    box-shadow: 0 7px 22px rgba(20, 33, 61, 0.07);
+}
+.student-info-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.student-info-kicker {
+    color: #315CFF;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+.student-info-course {
+    color: #FFFFFF;
+    background: #14213D;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+.student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.student-info-item {
+    background: rgba(255,255,255,.82);
+    border: 1px solid #DCE6F4;
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-height: 58px;
+}
+.student-info-item span {
+    display: block;
+    color: #61728D;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+.student-info-item strong {
+    display: block;
+    color: #14213D;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 750;
+}
+@media (max-width: 800px) {
+    .student-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .student-info-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ---------------------------------------------------------
+   REFINED ORIGINAL DESIGN — preserve layout, improve finish
+--------------------------------------------------------- */
+:root {
+    --navy: #14213D;
+    --blue: #315CFF;
+    --teal: #00AFA3;
+    --orange: #FF9F43;
+}
+.stApp {
+    background:
+      radial-gradient(circle at 88% 2%, rgba(49,92,255,.055), transparent 24rem),
+      #F5F7FC !important;
+}
+.block-container {
+    max-width: 1380px;
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+}
+[data-testid="stHeader"] {
+    background: rgba(245,247,252,.92) !important;
+}
+[data-testid="stSidebar"] {
+    background: linear-gradient(165deg,#14213D 0%,#101D38 58%,#0B1730 100%) !important;
+    border-right: 1px solid rgba(91,132,255,.45) !important;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    color: #EAF0FF !important;
+    opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #AFC0DE !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 9px;
+    padding: 5px 8px;
+    transition: background .18s ease, color .18s ease;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(99,230,216,.12);
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: rgba(49,92,255,.25);
+}
+[data-testid="stSidebar"] hr {
+    border-color: rgba(190,208,240,.24) !important;
+}
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 29px 34px 25px;
+    border: 1px solid #D4E0F4;
+    border-radius: 21px;
+    background: linear-gradient(112deg,#FFFFFF 0%,#F0F4FF 52%,#E5FAF7 100%);
+    margin-bottom: 23px;
+    box-shadow: 0 9px 26px rgba(20,33,61,.065);
+}
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -95px;
+    top: -125px;
+    border: 1px solid rgba(49,92,255,.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgba(49,92,255,.035),0 0 0 49px rgba(0,175,163,.025);
+    pointer-events: none;
+}
+.hero-topline {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:1;
+}
+.hero-chip {
+    display:inline-flex;
+    align-items:center;
+    padding:6px 11px;
+    border-radius:30px;
+    background:#E9F0FF;
+    border:1px solid #D7E3FF;
+    color:#315CFF;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+.hero h1 {
+    color:#14213D !important;
+    font-size:clamp(2rem,3.2vw,2.65rem);
+    line-height:1.12;
+    letter-spacing:-1.1px;
+    margin:17px 0 0;
+    font-weight:850;
+    position:relative;
+    z-index:1;
+}
+.hero p {
+    color:#596B84 !important;
+    margin:10px 0 0;
+    font-size:1rem;
+    line-height:1.65;
+    position:relative;
+    z-index:1;
+}
+.hero-bottomline {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:22px;
+    padding-top:13px;
+    border-top:1px solid #DDE6F3;
+    color:#8190A7;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:1.1px;
+    position:relative;
+    z-index:1;
+}
+.section-card {
+    border:1px solid #E2E8F2;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(20,33,61,.045);
+    padding:20px 22px;
+}
+.section-card h3 {
+    color:#172B4D !important;
+    font-weight:800;
+    letter-spacing:-.25px;
+}
+.kpi {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(155deg,#FFFFFF 0%,#FBFCFF 100%);
+    border:1px solid #E2E8F2;
+    border-top:0;
+    border-radius:15px;
+    padding:18px 18px 17px;
+    min-height:118px;
+    box-shadow:0 6px 18px rgba(20,33,61,.045);
+    transition:transform .18s ease,box-shadow .18s ease;
+}
+.kpi:before {
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+    background:linear-gradient(180deg,#315CFF,#00AFA3);
+}
+.kpi:after {
+    content:"";
+    position:absolute;
+    width:80px;height:80px;
+    right:-39px;bottom:-47px;
+    border-radius:50%;
+    background:rgba(49,92,255,.045);
+}
+.kpi:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(20,33,61,.075);
+}
+.kpi-label {
+    color:#74839A !important;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.65px;
+}
+.kpi-value {
+    color:#172B4D !important;
+    font-size:1.85rem;
+    font-weight:850;
+    letter-spacing:-.7px;
+    margin-top:8px;
+}
+.kpi-note { color:#97A2B3 !important; font-size:.72rem; margin-top:4px; }
+.student-info-panel {
+    margin:0 0 27px;
+    padding:19px 21px 21px;
+    border:1px solid #D9E4F5;
+    border-left:4px solid #315CFF;
+    border-radius:17px;
+    background:linear-gradient(112deg,#FFFFFF 0%,#F1F5FF 57%,#EAF9F7 100%);
+    box-shadow:0 7px 20px rgba(20,33,61,.05);
+}
+.student-info-heading { margin-bottom:14px; }
+.student-info-kicker { color:#315CFF; }
+.student-info-course {
+    background:linear-gradient(100deg,#14213D,#263D68);
+    box-shadow:0 3px 9px rgba(20,33,61,.12);
+}
+.student-info-grid { gap:9px; }
+.student-info-item {
+    background:rgba(255,255,255,.9);
+    border:1px solid #E1E8F3;
+    border-radius:11px;
+    padding:11px 13px;
+    transition:border-color .15s ease,transform .15s ease;
+}
+.student-info-item:hover {
+    border-color:#B8C9F0;
+    transform:translateY(-1px);
+}
+.student-info-item span { color:#8290A5; }
+.student-info-item strong { color:#1A2D4B; }
+.workflow-card, .section-card { transition:box-shadow .18s ease,transform .18s ease; }
+.workflow-card:hover, .section-card:hover {
+    box-shadow:0 9px 22px rgba(20,33,61,.065);
+}
+div[data-testid="stForm"] {
+    border:1px solid #E2E8F2;
+    border-radius:17px;
+    box-shadow:0 7px 20px rgba(20,33,61,.045);
+}
+.stButton > button, div[data-testid="stFormSubmitButton"] > button {
+    background:linear-gradient(100deg,#315CFF,#2448D8) !important;
+    border:0 !important;
+    border-radius:10px !important;
+    box-shadow:0 5px 13px rgba(49,92,255,.18);
+    transition:transform .15s ease,box-shadow .15s ease;
+}
+.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {
+    background:linear-gradient(100deg,#2448D8,#193BB8) !important;
+    transform:translateY(-1px);
+    box-shadow:0 8px 16px rgba(49,92,255,.23);
+}
+div[data-testid="stMetric"], [data-testid="stDataFrame"] {
+    border:1px solid #E2E8F2;
+    border-radius:13px;
+    box-shadow:0 4px 13px rgba(20,33,61,.035);
+}
+div[data-testid="stAlert"] { border-radius:12px; }
+.stProgress > div > div > div > div { background:linear-gradient(90deg,#00AFA3,#315CFF); }
+.stApp h1,.stApp h2,.stApp h3,.stApp h4 { color:#172B4D; }
+.stApp p,.stApp label { color:#435570; }
+.stCaption, [data-testid="stCaptionContainer"] { color:#8290A5; }
+@media (max-width:800px) {
+    .block-container { padding-top:1rem !important; }
+    .hero { padding:23px 21px; }
+    .hero-bottomline { gap:9px; }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -180,8 +593,12 @@ if "prediction_history" not in st.session_state:
 # ---------------------------------------------------------
 def show_hero(kicker, title, subtitle):
     st.markdown(
-        f'<div class="hero"><div class="kicker">{kicker}</div>'
-        f'<h1>{title}</h1><p>{subtitle}</p></div>',
+        f'<div class="hero">'
+        f'<div class="hero-topline"><div class="kicker">{kicker}</div>'
+        f'<span class="hero-chip">✦ AI-POWERED PROJECT</span></div>'
+        f'<h1>{title}</h1><p>{subtitle}</p>'
+        f'<div class="hero-bottomline"><span>EARLY RETURN RISK INSIGHTS</span>'
+        f'<span>BUILT WITH MACHINE LEARNING</span></div></div>',
         unsafe_allow_html=True
     )
 
@@ -196,8 +613,9 @@ def show_kpi(label, value, note=""):
 # SIDEBAR NAVIGATION
 # ---------------------------------------------------------
 with st.sidebar:
-    st.markdown("## 📦 ReturnIQ")
-    st.caption("RETURN BEFORE IT SHIPS")
+    st.markdown("## 📦 Return Before It Ships")
+    st.caption("INTELLIGENT E-COMMERCE RETURN PREDICTION")
+    st.caption("STUDENT EDITION 2.1")
     st.markdown("---")
     page = st.radio(
         "NAVIGATION",
@@ -208,9 +626,21 @@ with st.sidebar:
     st.markdown("**AI-Powered Risk Insights**")
     st.caption("Estimate return risk before an order is shipped.")
     st.markdown(
+        '<div class="student-card">'
+        '<strong>PROJECT DETAILS</strong><br>'
+        'Student: Iqra Zahid<br>'
+        'Registration No.: 013515<br>'
+        'Course: Machine Learning Lab<br>'
+        'Program: B.Tech Artificial Intelligence<br>'
+        'Department: DECE<br>'
+        'International Islamic University Islamabad'
+        '</div>',
+        unsafe_allow_html=True
+    )
+    st.markdown(
         '<div style="padding:12px;border:1px solid #304563;border-radius:12px;'
-        'background:#14233b;color:#a9bad5;font-size:12px;">'
-        'MODEL STATUS<br><span style="color:#86efac;font-weight:700;">● ONNX models loaded</span>'
+        'background:#1B2D50;color:#F4F7FF;font-size:12px;">'
+        'MODEL STATUS<br><span style="color:#63E6D8;font-weight:700;">● ONNX models loaded</span>'
         '</div>',
         unsafe_allow_html=True
     )
@@ -223,8 +653,26 @@ if page == "Overview":
     show_hero(
         "MACHINE LEARNING • E-COMMERCE",
         "Return Before It Ships",
-        "Understand potential return risk before an order leaves the warehouse."
+        "Predict Returns Before They Ship. | Intelligent E-Commerce Return Prediction System."
     )
+
+
+    st.markdown("""
+    <div class="student-info-panel">
+      <div class="student-info-heading">
+        <span class="student-info-kicker">PROJECT SUBMISSION</span>
+        <span class="student-info-course">MACHINE LEARNING LAB</span>
+      </div>
+      <div class="student-info-grid">
+        <div class="student-info-item"><span>STUDENT</span><strong>Iqra Zahid</strong></div>
+        <div class="student-info-item"><span>REGISTRATION NO.</span><strong>013515</strong></div>
+        <div class="student-info-item"><span>PROGRAM</span><strong>B.Tech Artificial Intelligence</strong></div>
+        <div class="student-info-item"><span>DEPARTMENT</span><strong>Electrical & Computer Engineering</strong></div>
+        <div class="student-info-item"><span>UNIVERSITY</span><strong>International Islamic University Islamabad</strong></div>
+        <div class="student-info-item"><span>COURSE</span><strong>Machine Learning Lab</strong></div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("### Dataset at a glance")
     c1, c2, c3, c4 = st.columns(4)
@@ -295,6 +743,16 @@ elif page == "Predict Return":
               "Enter the order attributes below to estimate its return risk.")
 
     st.markdown("### Order and customer information")
+    with st.expander("ℹ️ Input guide — what do these fields mean?"):
+        st.write(
+            "- **Payment Method / Order Channel:** How and where the order was placed.\\n"
+            "- **Customer State:** Customer location category used by the model.\\n"
+            "- **Product Category:** Main category of the ordered product.\\n"
+            "- **Shipping Fee:** Delivery charge for the order.\\n"
+            "- **Days Since Signup:** Number of days since the customer registered.\\n"
+            "- **Order and item values:** Quantity, price, discount, rating and item counts.\\n"
+            "- **Order Month / Day:** Calendar month and weekday encoded as numbers."
+        )
     with st.form("order_form"):
         col_a, col_b = st.columns(2)
         with col_a:
@@ -390,6 +848,32 @@ elif page == "Predict Return":
                             f'<p><b>Possible return reason:</b> {reason}</p>'
                             f'<p><b>Suggested action:</b> {suggestion}</p></div>',
                             unsafe_allow_html=True)
+            report_lines = [
+                "RETURN BEFORE IT SHIPS — PREDICTION REPORT",
+                "Student: Iqra Zahid | Registration No.: 013515",
+                "Course: Machine Learning Lab | Department: DECE",
+                f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+                "",
+                f"Predicted risk: {risk}",
+                f"Estimated return score: {f'{score * 100:.2f}%' if score is not None else 'Not available'}",
+                f"Possible return reason: {reason}",
+                f"Suggested action: {suggestion}",
+                "",
+                "ORDER INPUTS"
+            ]
+            report_lines.extend([f"{key}: {value}" for key, value in input_data.items()])
+            report_lines.extend([
+                "",
+                "LIMITATION",
+                "This is an experimental prediction based on a synthetic demonstration dataset. It is not a guarantee of customer behavior. The possible return reason is experimental."
+            ])
+            st.download_button(
+                "⬇ Download this prediction report",
+                data="\\n".join(report_lines).encode("utf-8"),
+                file_name="return_before_it_ships_prediction_report.txt",
+                mime="text/plain",
+                use_container_width=True
+            )
             st.caption("This is an experimental prediction based on a synthetic demo dataset, not a guarantee of customer behavior.")
         except Exception as e:
             st.error("Prediction could not be completed. Check that the model files match this app.")
@@ -444,15 +928,46 @@ elif page == "Model Analytics":
 # ---------------------------------------------------------
 elif page == "Prediction History":
     show_hero("SESSION ACTIVITY", "Prediction History",
-              "Review predictions made during the current app session.")
+              "Review, filter and export predictions made during the current app session.")
     history = pd.DataFrame(st.session_state.prediction_history)
     if history.empty:
         st.info("No predictions yet. Go to Predict Return and assess an order first.")
+        st.markdown(
+            '<div class="section-card"><h3>What you can do here</h3>'
+            '<p class="small-muted">Every prediction made in this active session is collected here. '
+            'You can review risk categories, compare estimated scores and export the session record.</p></div>',
+            unsafe_allow_html=True
+        )
     else:
-        st.metric("Total predictions in this session", len(history))
-        st.dataframe(history, use_container_width=True, hide_index=True)
-        csv = history.to_csv(index=False).encode("utf-8")
-        st.download_button("⬇ Download history as CSV", csv,
+        total = len(history)
+        high_count = int((history["risk"] == "High").sum())
+        low_count = total - high_count
+        avg_score = history["return_score"].dropna().mean() if history["return_score"].notna().any() else None
+        h1, h2, h3, h4 = st.columns(4)
+        h1.metric("Total predictions", total)
+        h2.metric("High risk", high_count)
+        h3.metric("Low risk", low_count)
+        h4.metric("Average score", f"{avg_score:.1f}%" if avg_score is not None else "N/A")
+
+        st.markdown("### Filter prediction records")
+        selected_risk = st.selectbox("Risk category", ["All", "High", "Low"])
+        filtered = history if selected_risk == "All" else history[history["risk"] == selected_risk]
+
+        chart_col, insight_col = st.columns([1.1, 1])
+        with chart_col:
+            st.markdown("#### Risk distribution")
+            risk_counts = history["risk"].value_counts().reindex(["High", "Low"], fill_value=0)
+            st.bar_chart(pd.DataFrame({"Predictions": risk_counts}), height=220)
+        with insight_col:
+            st.markdown("#### Session insight")
+            high_share = (high_count / total) * 100 if total else 0
+            st.metric("High-risk share in this session", f"{high_share:.1f}%")
+            st.caption("This describes only the predictions made in this browser session, not the full dataset or all customers.")
+
+        st.markdown("### Prediction records")
+        st.dataframe(filtered, use_container_width=True, hide_index=True)
+        csv = filtered.to_csv(index=False).encode("utf-8")
+        st.download_button("⬇ Download filtered history as CSV", csv,
                            file_name="return_prediction_history.csv",
                            mime="text/csv")
         if st.button("Clear session history"):
@@ -465,6 +980,17 @@ elif page == "Prediction History":
 elif page == "About Project":
     show_hero("PROJECT INFORMATION", "About the System",
               "A machine-learning application for early e-commerce return-risk estimation.")
+    st.markdown(
+        '<div class="section-card"><h3>Project and student information</h3>'
+        '<p class="small-muted"><b>Project:</b> Return Before It Ships<br>'
+        '<b>Student:</b> Iqra Zahid<br>'
+        '<b>Registration No.:</b> 013515<br>'
+        '<b>Program:</b> B.Tech Artificial Intelligence<br>'
+        '<b>Department:</b> Department of Electrical and Computer Engineering (DECE)<br>'
+        '<b>Course:</b> Machine Learning Lab<br>'
+        '<b>University:</b> International Islamic University Islamabad</p></div>',
+        unsafe_allow_html=True
+    )
     st.markdown('<div class="section-card"><h3>Project objective</h3>'
                 '<p class="small-muted">The system estimates whether an order may be returned and, for high-risk predictions, provides an experimental possible return reason.</p></div>',
                 unsafe_allow_html=True)
@@ -479,4 +1005,4 @@ elif page == "About Project":
                 unsafe_allow_html=True)
 
 st.markdown("---")
-st.caption("RETURN BEFORE IT SHIPS  •  Machine Learning Project  •  Experimental decision-support demo")
+st.caption("RETURN BEFORE IT SHIPS  •  Student Edition 2.1  •  Iqra Zahid | 013515  •  Machine Learning Lab | DECE  •  Experimental decision-support demo")
