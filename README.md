@@ -1,6 +1,5 @@
-<img width="1030" height="589" alt="return_before_it_ships_3" src="https://github.com/user-attachments/assets/b9e9ffa8-49f3-45ab-9349-a1a2dec9918c" />
-<img width="1292" height="561" alt="return_before_it_ships_2" src="https://github.com/user-attachments/assets/a107c841-cf50-4c6c-bbfd-07148a9bb923" />
-<img width="1344" height="642" alt="return_before_it_ships" src="https://github.com/user-attachments/assets/9c34ea1a-f953-4e42-826e-c024b5542aa5" />
+<img width="1322" height="637" alt="Screenshot 2026-12-19 023550" src="https://github.com/user-attachments/assets/e10cb4a3-4efc-424b-b534-816509b19704" />
+<img width="1354" height="618" alt="Screenshot 2026-12-19 023504" src="https://github.com/user-attachments/assets/cc0a365a-fb6c-4d8c-b7d0-1c5cc9e0b2a2" />
 
 
 # 📦 Return Before It Ships
